@@ -8,7 +8,8 @@ syncs between phone and computer.
 
 - [x] Email/password accounts, data synced across devices
 - [x] Starter income and expense categories for every new user
-- [ ] Quick entry of income and expenses
+- [x] Quick entry of income and expenses, with edit and delete
+- [x] Monthly totals (in, out, left) and month switcher
 - [ ] Monthly budgets per category
 - [ ] Savings goals and a saving plan
 - [ ] Spending insights and suggestions
@@ -34,9 +35,15 @@ src/
   lib/
     supabase.js       Shared Supabase client
     useSession.js     Hook that tracks who is logged in
+    api.js            Every database query in one place
+    dates.js          Date helpers (month ranges, labels)
+    money.js          Currency formatting
   components/
     Login.jsx         Sign in / create account
-    Home.jsx          Main screen
+    Home.jsx          Main screen, owns the data
+    QuickAdd.jsx      Add or edit a transaction
+    MonthSummary.jsx  Money in, out and left this month
+    TransactionList.jsx  Transactions grouped by day
 public/
   manifest.webmanifest, sw.js, icons   PWA files for "Add to Home Screen"
 supabase/

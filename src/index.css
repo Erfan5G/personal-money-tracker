@@ -32,3 +32,39 @@ button.link { background: none; color: var(--brand); padding: 4px 0; }
 .chips li { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; }
 .chips li.income { border-color: var(--income); }
 .chips li.expense { border-color: var(--expense); }
+
+/* ---- Step 2: quick entry ---- */
+.small { font-size: 14px; }
+.center-text { text-align: center; }
+.gap { gap: 8px; }
+.row.gap > * { flex: 1; min-width: 0; }
+.income { color: var(--income); }
+.expense { color: var(--expense); }
+button.secondary { background: #e2e8f0; color: var(--text); }
+button.link.danger { color: var(--muted); font-size: 14px; }
+
+.month { justify-content: center; gap: 24px; margin: 8px 0; }
+.month button.link { font-size: 28px; line-height: 1; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.summary div { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
+.summary strong { font-size: 17px; }
+
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; }
+.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.toggle button { background: #f1f5f9; color: var(--muted); }
+.toggle button.on.expense { background: var(--expense); color: #fff; }
+.toggle button.on.income { background: var(--income); color: #fff; }
+input.amount { font-size: 32px; text-align: center; font-weight: 600; }
+
+/* category chips are buttons in the form */
+.chips li:has(button) { padding: 0; border: none; background: none; }
+.chip { background: #fff; color: var(--text); border: 1px solid #e2e8f0; border-radius: 999px; padding: 8px 12px; font-weight: 500; }
+.chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.day { font-size: 14px; color: var(--muted); margin: 18px 0 6px; }
+.list { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+.list li { display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid #f1f5f9; cursor: pointer; }
+.list li:first-child { border-top: none; }
+.list .icon { font-size: 20px; }
+.list .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
