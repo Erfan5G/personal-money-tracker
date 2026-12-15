@@ -50,6 +50,11 @@ create table savings_goals (
   created_at    timestamptz not null default now()
 );
 
+-- Let signed-in users reach these tables through the API.
+-- (New Supabase projects don't grant this automatically.)
+-- RLS below still limits them to their own rows.
+grant select, insert, update, delete on categories, transactions, budgets, savings_goals to authenticated;
+
 -- Row Level Security: one policy per table, "you can only touch your own rows".
 alter table categories    enable row level security;
 alter table transactions  enable row level security;
