@@ -25,7 +25,7 @@ export default function Login() {
   }
 
   return (
-    <main className="card narrow">
+    <main className="card narrow panel">
       <h1>Personal Money Tracker</h1>
       <p className="muted">Track income, expenses, budgets and savings.</p>
 

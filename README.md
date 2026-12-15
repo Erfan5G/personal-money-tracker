@@ -10,8 +10,9 @@ syncs between phone and computer.
 - [x] Starter income and expense categories for every new user
 - [x] Quick entry of income and expenses, with edit and delete
 - [x] Monthly totals (in, out, left) and month switcher
-- [ ] Monthly budgets per category
-- [ ] Savings goals and a saving plan
+- [x] Monthly budgets per category with progress bars
+- [x] Savings goals and a monthly saving plan
+- [x] Bottom tab bar and automatic dark mode
 - [ ] Spending insights and suggestions
 - [ ] Automatic tracking: Apple Pay (iOS Shortcuts), bank statement import, bank alert emails
 
@@ -38,12 +39,18 @@ src/
     api.js            Every database query in one place
     dates.js          Date helpers (month ranges, labels)
     money.js          Currency formatting
+    plan.js           Saving plan math (monthly amount per goal)
   components/
     Login.jsx         Sign in / create account
-    Home.jsx          Main screen, owns the data
+    Home.jsx          App shell: header, month picker, tab bar, shared data
+    ProgressBar.jsx   Reusable progress bar
     QuickAdd.jsx      Add or edit a transaction
     MonthSummary.jsx  Money in, out and left this month
     TransactionList.jsx  Transactions grouped by day
+  screens/
+    EntriesScreen.jsx Add and review income and expenses
+    BudgetsScreen.jsx Monthly limit per category
+    SavingsScreen.jsx Savings goals and saving plan
 public/
   manifest.webmanifest, sw.js, icons   PWA files for "Add to Home Screen"
 supabase/

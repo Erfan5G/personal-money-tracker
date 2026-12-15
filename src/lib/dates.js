@@ -28,3 +28,11 @@ export function dayLabel(isoDate) {
     weekday: 'short', month: 'short', day: 'numeric',
   })
 }
+
+// Whole months from today until `isoDate` (at least 1, so we never divide by 0).
+export function monthsUntil(isoDate) {
+  const now = new Date()
+  const end = new Date(`${isoDate}T00:00`)
+  const months = (end.getFullYear() - now.getFullYear()) * 12 + (end.getMonth() - now.getMonth())
+  return Math.max(1, months)
+}

@@ -40,3 +40,47 @@ export async function updateTransaction(id, changes) {
 export async function deleteTransaction(id) {
   unwrap(await supabase.from('transactions').delete().eq('id', id))
 }
+
+// ---- Budgets ----
+
+export async function getBudgets() {
+  return unwrap(await supabase.from('budgets').select('id, category_id, monthly_limit'))
+}
+
+// Insert or update the budget for one category (one budget per category).
+export async function saveBudget(categoryId, monthlyLimit) {
+  return unwrap(
+    await supabase
+      .from('budgets')
+      .upsert({ category_id: categoryId, monthly_limit: monthlyLimit }, { onConflict: 'user_id,category_id' })
+      .select()
+      .single(),
+  )
+}
+
+export async function deleteBudget(id) {
+  unwrap(await supabase.from('budgets').delete().eq('id', id))
+}
+
+// ---- Savings goals ----
+
+export async function getGoals() {
+  return unwrap(
+    await supabase
+      .from('savings_goals')
+      .select('id, name, target_amount, saved_amount, target_date')
+      .order('target_date', { nullsFirst: false }),
+  )
+}
+
+export async function addGoal(goal) {
+  return unwrap(await supabase.from('savings_goals').insert(goal).select().single())
+}
+
+export async function updateGoal(id, changes) {
+  return unwrap(await supabase.from('savings_goals').update(changes).eq('id', id).select().single())
+}
+
+export async function deleteGoal(id) {
+  unwrap(await supabase.from('savings_goals').delete().eq('id', id))
+}

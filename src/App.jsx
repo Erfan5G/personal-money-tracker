@@ -19,7 +19,7 @@ function AuthGate() {
 // instead of crashing.
 function SetupNeeded() {
   return (
-    <main className="card narrow">
+    <main className="card narrow panel">
       <h1>Setup needed</h1>
       <p>Copy <code>.env.example</code> to <code>.env</code> and add your Supabase URL and anon key.</p>
     </main>
