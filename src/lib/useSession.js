@@ -1,8 +1,8 @@
-// React hook that tells you who is logged in.
-// Returns undefined while loading, null when logged out, or the session object.
+// React hooks that tell you who is logged in.
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 
+// Returns undefined while loading, null when logged out, or the session object.
 export function useSession() {
   const [session, setSession] = useState(undefined)
 
@@ -18,4 +18,19 @@ export function useSession() {
   }, [])
 
   return session
+}
+
+// True after the user opens a "reset password" email link, until they pick a
+// new password. Supabase signs them in and fires PASSWORD_RECOVERY.
+export function usePasswordRecovery() {
+  const [recovering, setRecovering] = useState(false)
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true)
+    })
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  return [recovering, () => setRecovering(false)]
 }

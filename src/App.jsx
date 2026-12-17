@@ -1,8 +1,9 @@
 // Top-level component: decides which screen to show.
 import { isConfigured } from './lib/supabase'
-import { useSession } from './lib/useSession'
+import { useSession, usePasswordRecovery } from './lib/useSession'
 import Login from './components/Login'
 import Home from './components/Home'
+import NewPassword from './components/NewPassword'
 
 export default function App() {
   if (!isConfigured) return <SetupNeeded />
@@ -11,7 +12,9 @@ export default function App() {
 
 function AuthGate() {
   const session = useSession()
+  const [recovering, doneRecovering] = usePasswordRecovery()
   if (session === undefined) return <p className="center muted">Loading…</p>
+  if (recovering) return <NewPassword onDone={doneRecovering} />
   return session ? <Home session={session} /> : <Login />
 }
 
