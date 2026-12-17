@@ -200,3 +200,12 @@ form.inline button { padding: 8px 12px; flex: 0; }
 .password input { padding-right: 64px; }
 .password button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 14px; }
 .message.ok { color: var(--income); background: color-mix(in srgb, var(--income) 10%, transparent); }
+
+/* ---- Tap-to-pay ---- */
+.tap-title { display: flex; align-items: center; gap: 6px; color: var(--brand-2); }
+.tap-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-2); flex: 0 0 auto; box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-2) 20%, transparent); }
+.tap-banner { background: color-mix(in srgb, var(--brand-2) 12%, var(--surface)); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.copy-field { display: flex; gap: 8px; }
+.copy-field code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--soft); border-radius: 10px; padding: 10px; font-size: 13px; }
+.copy-field button { padding: 8px 12px; font-size: 14px; }

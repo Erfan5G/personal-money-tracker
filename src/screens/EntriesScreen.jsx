@@ -4,7 +4,8 @@ import * as api from '../lib/api'
 import MonthSummary from '../components/MonthSummary'
 import TransactionList from '../components/TransactionList'
 
-export default function EntriesScreen({ categories, transactions, reload, onError, onEdit }) {
+// `children` is the tap purchases inbox, shown between the totals and the list.
+export default function EntriesScreen({ categories, transactions, reload, onError, onEdit, children }) {
   async function handleDelete(tx) {
     if (!window.confirm('Delete this transaction?')) return
     try {
@@ -18,6 +19,7 @@ export default function EntriesScreen({ categories, transactions, reload, onErro
   return (
     <>
       <MonthSummary transactions={transactions} />
+      {children}
       <TransactionList
         transactions={transactions}
         categories={categories}
