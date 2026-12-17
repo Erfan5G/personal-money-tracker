@@ -209,3 +209,5 @@ form.inline button { padding: 8px 12px; flex: 0; }
 .copy-field { display: flex; gap: 8px; }
 .copy-field code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--soft); border-radius: 10px; padding: 10px; font-size: 13px; }
 .copy-field button { padding: 8px 12px; font-size: 14px; }
+.section-title { margin: 0 0 4px; font-size: 18px; }
+.steps .copy-field { margin: 6px 0; }

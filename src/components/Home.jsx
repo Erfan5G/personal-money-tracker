@@ -167,7 +167,7 @@ export default function Home({ session }) {
         )}
         {tab === 'budgets' && <BudgetsScreen {...shared} />}
         {tab === 'savings' && <SavingsScreen {...shared} />}
-        {tab === 'settings' && <SettingsScreen session={session} />}
+        {tab === 'settings' && <SettingsScreen session={session} onTestPurchase={reloadTaps} />}
       </main>
 
       {tab !== 'settings' && (
