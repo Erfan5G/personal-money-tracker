@@ -1,0 +1,6 @@
+# Settings for the Supabase CLI (`supabase functions deploy`).
+
+# The iPhone Shortcut calls "tap" without signing in; the function checks
+# the user's capture key instead of a login token.
+[functions.tap]
+verify_jwt = false

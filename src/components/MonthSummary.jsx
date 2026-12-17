@@ -1,4 +1,4 @@
-// Three numbers for the selected month: money in, money out, and what's left.
+// The month at a glance: what's left in big numbers, with money in and out below.
 import { formatMoney } from '../lib/money'
 
 export default function MonthSummary({ transactions }) {
@@ -7,11 +7,14 @@ export default function MonthSummary({ transactions }) {
   const net = income - expenses
 
   return (
-    <div className="summary">
-      <div><span className="muted">In</span><strong className="income">{formatMoney(income)}</strong></div>
-      <div><span className="muted">Out</span><strong className="expense">{formatMoney(expenses)}</strong></div>
-      <div><span className="muted">Left</span><strong className={net < 0 ? 'expense' : ''}>{formatMoney(net)}</strong></div>
-    </div>
+    <section className="hero">
+      <span>Left this month</span>
+      <strong>{formatMoney(net)}</strong>
+      <div className="hero-split">
+        <div><span>In</span><b>{formatMoney(income)}</b></div>
+        <div><span>Out</span><b>{formatMoney(expenses)}</b></div>
+      </div>
+    </section>
   )
 }
 
