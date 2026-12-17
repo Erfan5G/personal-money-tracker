@@ -84,3 +84,55 @@ export async function updateGoal(id, changes) {
 export async function deleteGoal(id) {
   unwrap(await supabase.from('savings_goals').delete().eq('id', id))
 }
+
+// ---- Tap-to-pay capture ----
+// The iPhone Shortcut logs each Apple Pay purchase into pending_payments
+// (see supabase/migrations/002_tap_payments.sql). These read and clear it.
+
+export async function getPendingPayments() {
+  return unwrap(
+    await supabase
+      .from('pending_payments')
+      .select('id, amount, merchant, card, paid_at')
+      .eq('status', 'new')
+      .order('paid_at', { ascending: false }),
+  )
+}
+
+// Mark a pending purchase as handled: 'added' (with the new transaction) or 'dismissed'.
+export async function resolvePendingPayment(id, status, transactionId = null) {
+  unwrap(
+    await supabase
+      .from('pending_payments')
+      .update({ status, transaction_id: transactionId })
+      .eq('id', id),
+  )
+}
+
+// The category you used last time at this merchant, so we can pre-select it.
+export async function guessCategory(merchant) {
+  if (!merchant) return null
+  const rows = unwrap(
+    await supabase
+      .from('transactions')
+      .select('category_id')
+      .eq('kind', 'expense')
+      .ilike('note', merchant)
+      .order('created_at', { ascending: false })
+      .limit(1),
+  )
+  return rows[0]?.category_id ?? null
+}
+
+// Your secret key for the Shortcut. Creates one the first time.
+export async function getCaptureKey() {
+  const rows = unwrap(await supabase.from('capture_keys').select('key'))
+  if (rows.length > 0) return rows[0].key
+  return unwrap(await supabase.from('capture_keys').insert({}).select('key').single()).key
+}
+
+// Throw away the old key (e.g. if it leaked) and get a new one.
+export async function resetCaptureKey() {
+  unwrap(await supabase.from('capture_keys').delete().not('user_id', 'is', null))
+  return getCaptureKey()
+}
