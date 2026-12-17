@@ -166,7 +166,8 @@ end;
 $$;
 
 revoke all on function public.log_tap_payment from public;
-grant execute on function public.log_tap_payment to anon, authenticated;
+-- service_role is what the tap Edge Function runs as.
+grant execute on function public.log_tap_payment to anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------
 -- Push notifications (same as migrations/003_push_subscriptions.sql)
