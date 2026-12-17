@@ -167,3 +167,21 @@ $$;
 
 revoke all on function public.log_tap_payment from public;
 grant execute on function public.log_tap_payment to anon, authenticated;
+
+-- ---------------------------------------------------------------
+-- Push notifications (same as migrations/003_push_subscriptions.sql)
+-- ---------------------------------------------------------------
+
+create table push_subscriptions (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null default auth.uid() references auth.users on delete cascade,
+  endpoint   text not null unique, -- the push service URL for this device
+  p256dh     text not null,        -- device public key, used to encrypt messages
+  auth       text not null,        -- device auth secret
+  created_at timestamptz not null default now()
+);
+
+grant select, insert, update, delete on push_subscriptions to authenticated;
+
+alter table push_subscriptions enable row level security;
+create policy "own rows" on push_subscriptions for all using (user_id = auth.uid()) with check (user_id = auth.uid());
