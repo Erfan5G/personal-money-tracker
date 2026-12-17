@@ -40,7 +40,7 @@ export default function QuickAdd({ categories, editing, onSave, onCancel }) {
   }
 
   return (
-    <form className="panel stack" onSubmit={handleSubmit}>
+    <form className="stack" onSubmit={handleSubmit}>
       <div className="toggle">
         <button type="button" className={kind === 'expense' ? 'on expense' : ''}
           onClick={() => switchKind('expense')}>Expense</button>
