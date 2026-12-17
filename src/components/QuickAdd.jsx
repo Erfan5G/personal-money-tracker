@@ -3,13 +3,14 @@
 import { useState } from 'react'
 import { today } from '../lib/dates'
 
-// `editing` is the transaction being edited, or null when adding a new one.
-export default function QuickAdd({ categories, editing, onSave, onCancel }) {
-  const [kind, setKind] = useState(editing?.kind ?? 'expense')
-  const [amount, setAmount] = useState(editing ? String(editing.amount) : '')
-  const [categoryId, setCategoryId] = useState(editing?.category_id ?? null)
-  const [date, setDate] = useState(editing?.occurred_on ?? today())
-  const [note, setNote] = useState(editing?.note ?? '')
+// `initial` fills in the form: an existing transaction when editing, or a
+// purchase from tap-to-pay. `isEdit` changes the button text.
+export default function QuickAdd({ categories, initial = {}, isEdit = false, onSave, onCancel }) {
+  const [kind, setKind] = useState(initial.kind ?? 'expense')
+  const [amount, setAmount] = useState(initial.amount ? String(initial.amount) : '')
+  const [categoryId, setCategoryId] = useState(initial.category_id ?? null)
+  const [date, setDate] = useState(initial.occurred_on ?? today())
+  const [note, setNote] = useState(initial.note ?? '')
   const [busy, setBusy] = useState(false)
 
   // Only show categories that match "Expense" or "Income".
@@ -32,7 +33,7 @@ export default function QuickAdd({ categories, editing, onSave, onCancel }) {
     })
     setBusy(false)
     // After adding, clear the form for the next entry (keep kind and date).
-    if (saved && !editing) {
+    if (saved && !isEdit) {
       setAmount('')
       setCategoryId(null)
       setNote('')
@@ -70,9 +71,9 @@ export default function QuickAdd({ categories, editing, onSave, onCancel }) {
 
       <div className="row gap">
         <button type="submit" disabled={busy || !categoryId}>
-          {editing ? 'Save changes' : 'Add'}
+          {isEdit ? 'Save changes' : 'Add'}
         </button>
-        {editing && <button type="button" className="secondary" onClick={onCancel}>Cancel</button>}
+        {isEdit && <button type="button" className="secondary" onClick={onCancel}>Cancel</button>}
       </div>
     </form>
   )
