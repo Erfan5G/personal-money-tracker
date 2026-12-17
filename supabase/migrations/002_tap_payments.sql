@@ -26,6 +26,8 @@ create table pending_payments (
 create index on pending_payments (user_id, status, paid_at desc);
 
 grant select, insert, update, delete on capture_keys, pending_payments to authenticated;
+-- The tap Edge Function (service_role) reads purchases to build the notification.
+grant select on pending_payments to service_role;
 
 alter table capture_keys     enable row level security;
 alter table pending_payments enable row level security;

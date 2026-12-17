@@ -14,6 +14,9 @@ create table push_subscriptions (
 );
 
 grant select, insert, update, delete on push_subscriptions to authenticated;
+-- The tap Edge Function (service_role) reads these to send notifications
+-- and deletes the ones the push service says are gone.
+grant select, delete on push_subscriptions to service_role;
 
 alter table push_subscriptions enable row level security;
 create policy "own rows" on push_subscriptions for all using (user_id = auth.uid()) with check (user_id = auth.uid());
