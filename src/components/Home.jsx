@@ -5,7 +5,8 @@
 //
 // It also keeps the list of Apple Pay purchases logged by the iPhone
 // Shortcut ("tap purchases"), and opens the sheet for one when the app is
-// opened with ?review in the URL, right after you pay.
+// opened with ?review in the URL, right after you pay. A notification links
+// to ?review=<id> to open that exact purchase.
 import { useCallback, useEffect, useState } from 'react'
 import * as api from '../lib/api'
 import { monthLabel, monthRange, toISODate } from '../lib/dates'
@@ -72,12 +73,15 @@ export default function Home({ session }) {
   }, [reloadTaps])
 
   // Load tap purchases on start. With ?review in the link (from the
-  // Shortcut), open the newest one straight away.
+  // Shortcut or a notification), open that purchase, or the newest one.
   useEffect(() => {
-    const review = new URLSearchParams(window.location.search).has('review')
+    const params = new URLSearchParams(window.location.search)
+    const review = params.has('review')
+    const reviewId = params.get('review')
     window.history.replaceState(null, '', window.location.pathname) // so a refresh doesn't reopen it
     reloadTaps().then((payments) => {
-      if (review && payments.length > 0) openTapPayment(payments[0])
+      const payment = payments.find((p) => p.id === reviewId) ?? payments[0]
+      if (review && payment) openTapPayment(payment)
     })
   }, [reloadTaps])
 
