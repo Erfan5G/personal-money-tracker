@@ -211,3 +211,5 @@ form.inline button { padding: 8px 12px; flex: 0; }
 .copy-field button { padding: 8px 12px; font-size: 14px; }
 .section-title { margin: 0 0 4px; font-size: 18px; }
 .steps .copy-field { margin: 6px 0; }
+.row > div:first-child { min-width: 0; }
+.row > button { flex: 0 0 auto; }
