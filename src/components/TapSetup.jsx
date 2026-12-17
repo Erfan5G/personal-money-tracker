@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react'
 import * as api from '../lib/api'
 import * as push from '../lib/push'
+import { SHORTCUT_URL } from '../lib/config'
 
 const TAP_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/tap`
 const APP_URL = window.location.origin + window.location.pathname
@@ -60,24 +61,26 @@ export default function TapSetup({ onTestPurchase }) {
 
         {key && (
           <>
-            <ol className="steps">
-              <li>Open the <b>Shortcuts</b> app, go to <b>Automation</b>, tap <b>+</b> and pick <b>Transaction</b>.</li>
-              <li>Choose your cards, keep <b>Is Tapped</b> on, select <b>Run Immediately</b>, then <b>New Blank Automation</b>.</li>
-              <li>
-                Add <b>Get Contents of URL</b> with this URL:
-                <Copy value={TAP_URL} />
-                Tap <b>Show More</b>, set Method to <b>POST</b> and Request Body to <b>JSON</b>, then
-                add four Text fields: <b>capture_key</b> = your key below,
-                <b> amount</b> = Shortcut Input › Amount, <b>merchant</b> = Shortcut Input › Merchant,
-                <b> card</b> = Shortcut Input › Card or Pass.
-                <Copy value={key} />
-              </li>
-              <li>
-                That's it. No notifications? Add <b>Open URLs</b> with this link instead,
-                and the app pops open in Safari after you pay:
-                <Copy value={`${APP_URL}?review`} />
-              </li>
-            </ol>
+            {SHORTCUT_URL ? <QuickSteps captureKey={key} /> : (
+              <ol className="steps">
+                <li>Open the <b>Shortcuts</b> app, go to <b>Automation</b>, tap <b>+</b> and pick <b>Transaction</b>.</li>
+                <li>Choose your cards, keep <b>Is Tapped</b> on, select <b>Run Immediately</b>, then <b>New Blank Automation</b>.</li>
+                <li>
+                  Add <b>Get Contents of URL</b> with this URL:
+                  <Copy value={TAP_URL} />
+                  Tap <b>Show More</b>, set Method to <b>POST</b> and Request Body to <b>JSON</b>, then
+                  add four Text fields: <b>capture_key</b> = your key below,
+                  <b> amount</b> = Shortcut Input › Amount, <b>merchant</b> = Shortcut Input › Merchant,
+                  <b> card</b> = Shortcut Input › Card or Pass.
+                  <Copy value={key} />
+                </li>
+                <li>
+                  That's it. No notifications? Add <b>Open URLs</b> with this link instead,
+                  and the app pops open in Safari after you pay:
+                  <Copy value={`${APP_URL}?review`} />
+                </li>
+              </ol>
+            )}
 
             <div className="row gap">
               <button className="secondary" onClick={sendTest}>Send a test purchase</button>
@@ -88,6 +91,29 @@ export default function TapSetup({ onTestPurchase }) {
         )}
       </section>
     </>
+  )
+}
+
+// The easy setup: install the shared shortcut, then point an automation at it.
+function QuickSteps({ captureKey }) {
+  // Copy the key first, because the shortcut asks for it while installing.
+  async function install() {
+    await navigator.clipboard.writeText(captureKey).catch(() => {})
+    window.location.href = SHORTCUT_URL
+  }
+
+  return (
+    <ol className="steps">
+      <li>
+        <button className="wide" onClick={install}>Install tap-to-pay</button>
+        Your key is copied. Tap <b>Add Shortcut</b> and paste it when asked.
+      </li>
+      <li>
+        In the <b>Shortcuts</b> app, go to <b>Automation</b>, tap <b>+</b>, pick <b>Transaction</b>,
+        choose your cards and <b>Run Immediately</b>.
+      </li>
+      <li>Tap <b>Next</b> and pick <b>Money Tap</b> from the list. Done.</li>
+    </ol>
   )
 }
 
